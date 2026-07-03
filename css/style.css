@@ -1,0 +1,78 @@
+/* Poppins font loaded in HTML */
+:root{
+  --bg-start: #5eead4; /* teal */
+  --bg-end: #60a5fa; /* soft blue */
+  --card-bg: rgba(255,255,255,0.06);
+  --glass: rgba(255,255,255,0.04);
+  --muted: rgba(255,255,255,0.85);
+  --accent:#7c3aed; /* purple accent for gradients */
+  --radius:14px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Poppins,system-ui,Arial;background:linear-gradient(135deg,var(--bg-start),var(--bg-end));color:var(--muted);-webkit-font-smoothing:antialiased}
+
+.app{max-width:1100px;margin:40px auto;padding:20px}
+.app-header{display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.title{display:flex;align-items:center;gap:12px}
+.title i{font-size:34px;color:rgba(0,0,0,0.08);background:rgba(255,255,255,0.85);padding:10px;border-radius:12px;color:#3b82f6}
+.title h1{margin:0;font-size:20px;color:#021124}
+.subtitle{margin:0;font-size:13px;color:rgba(2,17,36,0.6)}
+
+.container{display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:start}
+.card{background:linear-gradient(180deg,rgba(255,255,255,0.9),rgba(255,255,255,0.85));border-radius:var(--radius);padding:22px;box-shadow:0 8px 30px rgba(2,6,23,0.18);color:#042029;transition:transform .28s,box-shadow .28s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 60px rgba(2,6,23,0.18)}
+
+.form-card{min-height:320px}
+.card-title{font-size:16px;margin:0 0 12px 0;color:#06202b}
+
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13px;margin-bottom:8px;color:#08323b}
+.input-row{display:flex;align-items:center;background:rgba(2,16,22,0.02);padding:8px;border-radius:10px;border:1px solid rgba(6,20,27,0.04)}
+.input-row .icon{width:34px;text-align:center;color:#2563eb}
+.input-row input{border:0;background:transparent;padding:8px 10px;font-size:14px;flex:1;outline:none}
+.req{color:#dc2626}
+.invalid{color:#dc2626;font-size:12px;height:16px;margin-top:6px}
+
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{padding:10px 14px;border-radius:12px;border:0;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.btn i{font-size:14px}
+.btn.primary{background:linear-gradient(90deg,#7c3aed,#06b6d4);color:white;box-shadow:0 8px 18px rgba(124,58,237,0.18);transition:transform .18s,box-shadow .18s}
+.btn.primary:hover{transform:scale(1.03);box-shadow:0 18px 40px rgba(124,58,237,0.16)}
+.btn.secondary{background:transparent;border:1px solid rgba(6,20,27,0.06);color:#042029}
+
+.subjects{margin-top:12px;display:grid;gap:8px;max-height:320px;overflow:auto;padding-right:6px}
+.subject-row{display:flex;gap:8px;align-items:center}
+.subject-row label{min-width:100px}
+.subject-row input{flex:1;padding:8px;border-radius:10px;border:1px solid rgba(6,20,27,0.04);outline:none}
+.subject-row input:focus{box-shadow:0 8px 20px rgba(6,20,27,0.04)}
+
+.calc-message{margin-top:10px;color:#065f46;font-size:13px;min-height:20px}
+
+/* Result card */
+.result-card{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .45s ease}
+.result-card.show{opacity:1;transform:none}
+.result-list{display:grid;gap:10px}
+.result-row{display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;background:rgba(2,6,23,0.02)}
+.result-row .icon{width:36px;text-align:center;color:#2563eb}
+.result-row .label{flex:1;color:#06425a}
+.result-row .value{font-weight:700}
+.badge{display:inline-block;padding:6px 10px;border-radius:999px;font-weight:700}
+
+/* Grade colors */
+.badge.grade-Aplus{background:#16a34a;color:white}
+.badge.grade-A{background:#4ade80;color:#052e16}
+.badge.grade-B{background:#60a5fa;color:#04265a}
+.badge.grade-C{background:#f97316;color:white}
+.badge.grade-D{background:#facc15;color:#3b2f00}
+.badge.grade-F{background:#ef4444;color:white}
+
+.badge.pass{background:#16a34a;color:white}
+.badge.fail{background:#ef4444;color:white}
+
+.footer{margin-top:14px;font-size:13px;color:#0b3140}
+
+@media (max-width:900px){
+  .container{grid-template-columns:1fr;}
+  .result-card{order:2}
+}
